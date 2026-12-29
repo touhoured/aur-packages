@@ -1,0 +1,41 @@
+name: Update packages
+
+on:
+  schedule:
+    - cron: '17 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    steps:
+      - name: Install Arch packaging tools
+        run: |
+          pacman -Syu --noconfirm --needed git devtools nvchecker
+          useradd -m builder
+
+      - uses: actions/checkout@v6
+
+      - name: Update packages
+        run: |
+          chown -R builder packages
+          runuser -u builder -- bash -e <<'BASH'
+          pkgctl version upgrade --verbose packages/*/
+          for dir in packages/*/; do
+            (cd "$dir" && makepkg --printsrcinfo > .SRCINFO)
+          done
+          BASH
+
+      - name: Commit updates
+        run: |
+          git add -u -- 'packages/*/PKGBUILD' 'packages/*/.SRCINFO'
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Update packages'
+            git push
+          fi
