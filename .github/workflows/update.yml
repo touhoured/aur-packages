@@ -11,32 +11,19 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
-    container: archlinux:base-devel
     steps:
-      - name: Install Arch packaging tools
-        run: |
-          pacman -Syu --noconfirm --needed git devtools nvchecker
-          useradd -m builder
-
       - uses: actions/checkout@v6
 
       - name: Update packages
+        uses: docker://archlinux:base-devel
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          chown -R builder packages
-          runuser -u builder -- bash -e <<'BASH'
-          mkdir -p ~/.config/nvchecker
-          printf '[keys]\n"github.com" = "%s"\n' "$GH_TOKEN" > ~/.config/nvchecker/keyfile.toml
-          TERM=xterm pkgctl version upgrade --verbose packages/*/
-          for dir in packages/*/; do
-            (cd "$dir" && makepkg --printsrcinfo > .SRCINFO)
-          done
-          BASH
+        with:
+          entrypoint: /bin/bash
+          args: .github/update.sh
 
       - name: Commit updates
         run: |
-          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           for dir in packages/*; do
