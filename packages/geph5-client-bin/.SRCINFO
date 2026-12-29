@@ -1,0 +1,16 @@
+pkgbase = geph5-client-bin
+	pkgdesc = Command-line Geph5 client
+	pkgver = 0.5.8
+	pkgrel = 3
+	url = https://github.com/touhoured/geph5
+	arch = x86_64
+	license = MPL-2.0
+	provides = geph5-client=0.5.8
+	conflicts = geph5-client
+	conflicts = geph5-client-git
+	options = !strip
+	options = !debug
+	source = https://github.com/touhoured/geph5/releases/download/geph5-client-v0.5.8/geph5-client-v0.5.8-linux-x86_64.tar.gz
+	sha256sums = 7410b0885c57a1c338e39ba550a578889403debebfda28e4c7b206a3ac02e1bf
+
+pkgname = geph5-client-bin

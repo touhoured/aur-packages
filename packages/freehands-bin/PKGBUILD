@@ -1,0 +1,22 @@
+pkgname=freehands-bin
+pkgver=0.2.0
+pkgrel=1
+pkgdesc='Freehands coding assistant with bundled code modes'
+arch=(x86_64)
+url=https://github.com/zachgrayio/freehands
+license=(MIT)
+depends=(glibc libgcc libxkbcommon bash)
+provides=("freehands=$pkgver")
+conflicts=(freehands)
+options=(!strip !debug)
+source=("freehands-$pkgver.tar.gz::$url/releases/download/v$pkgver/freehands-linux-x86_64.tar.gz")
+sha256sums=('76f6021c4c2d59e7c06f8ad645fd70963aaef7fb15cde5557bd747b89181334d')
+
+package() {
+  local dest="$pkgdir/usr/lib/freehands"
+  install -dm755 "$pkgdir/usr/bin" "$dest"
+  install -m755 -t "$dest" freehands freehands_*
+  cp -R code_modes clang_resources notices "$dest/"
+  ln -s ../lib/freehands/freehands "$pkgdir/usr/bin/freehands"
+  install -Dm644 notices/LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

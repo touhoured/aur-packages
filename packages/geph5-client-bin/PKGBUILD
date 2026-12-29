@@ -1,0 +1,16 @@
+pkgname=geph5-client-bin
+pkgver=0.5.8
+pkgrel=3
+pkgdesc='Command-line Geph5 client'
+arch=(x86_64)
+url=https://github.com/touhoured/geph5
+license=(MPL-2.0)
+provides=("geph5-client=$pkgver")
+conflicts=(geph5-client geph5-client-git)
+options=(!strip !debug)
+source=("$url/releases/download/geph5-client-v$pkgver/geph5-client-v$pkgver-linux-x86_64.tar.gz")
+sha256sums=('7410b0885c57a1c338e39ba550a578889403debebfda28e4c7b206a3ac02e1bf')
+
+package() {
+  install -Dm755 -t "$pkgdir/usr/bin" geph5-client
+}

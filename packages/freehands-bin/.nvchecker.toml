@@ -1,0 +1,5 @@
+[freehands-bin]
+source = "github"
+github = "zachgrayio/freehands"
+use_latest_release = true
+prefix = "v"

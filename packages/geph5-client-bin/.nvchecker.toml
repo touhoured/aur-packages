@@ -1,0 +1,6 @@
+[geph5-client-bin]
+source = "github"
+github = "touhoured/geph5"
+use_max_release = true
+include_regex = 'geph5-client-v\d+\.\d+\.\d+'
+prefix = "geph5-client-v"

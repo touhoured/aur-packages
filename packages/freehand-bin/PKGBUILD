@@ -1,0 +1,26 @@
+pkgname=freehand-bin
+pkgver=0.2.1
+pkgrel=1
+pkgdesc='Freehand AI agent CLI with model-managed context'
+arch=(x86_64)
+url=https://github.com/touhoured/FreeHand
+license=(MIT Apache-2.0 ISC CC0-1.0)
+depends=(git glibc)
+optdepends=('github-cli: pull request integration'
+            'wl-clipboard: clipboard support on Wayland'
+            'xclip: clipboard support on X11'
+            'xdg-utils: open files and URLs')
+provides=("freehand=$pkgver")
+conflicts=(freehand)
+options=(!strip !debug)
+source=("$url/releases/download/v$pkgver/freehand-desktop_${pkgver}_amd64.deb")
+sha256sums=('9727ed752e50a3c305fe29e385b4418add71dfb8069dbc7f6a8324dbe5c932f9')
+
+package() {
+  local cli=opt/Freehand/resources/freehand
+  bsdtar -xf data.tar.xz "./$cli"
+  install -dm755 "$pkgdir/usr/bin" "$pkgdir/usr/lib"
+  cp -R "$cli" "$pkgdir/usr/lib/"
+  ln -s ../lib/freehand/freehand "$pkgdir/usr/bin/freehand"
+  install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" "$cli"/_internal/freehand_ai-*.dist-info/licenses/*
+}
