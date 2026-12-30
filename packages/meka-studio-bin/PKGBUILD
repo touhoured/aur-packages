@@ -1,0 +1,16 @@
+pkgname=meka-studio-bin
+pkgver=0.52.0
+pkgrel=1
+pkgdesc='Meka Studio server'
+arch=(x86_64)
+url=https://github.com/k4yt3x/meka-studio
+license=(AGPL-3.0-only)
+provides=("meka-studio=$pkgver")
+conflicts=(meka-studio)
+options=(!strip !debug)
+source=("meka-studio-$pkgver::$url/releases/download/$pkgver/meka-studio-x86_64-linux")
+sha256sums=('d77ff8759aaf03c6e2d4ff8872a163440696e302017fdd1e8c7319ff2beaff8b')
+
+package() {
+  install -Dm755 "meka-studio-$pkgver" "$pkgdir/usr/bin/meka-studio"
+}

@@ -1,0 +1,17 @@
+pkgbase = meka-bin
+	pkgdesc = Meka AI agent harness
+	pkgver = 0.98.0
+	pkgrel = 1
+	url = https://github.com/k4yt3x/meka
+	arch = x86_64
+	license = AGPL-3.0-only
+	depends = glibc
+	depends = libgcc
+	provides = meka=0.98.0
+	conflicts = meka
+	options = !strip
+	options = !debug
+	source = meka-0.98.0.tar.gz::https://github.com/k4yt3x/meka/releases/download/0.98.0/meka-linux-amd64.tar.gz
+	sha256sums = 1093b73d5a571c532dacb3de83d75f307bca33d48979035f07414c9bf99d4c1d
+
+pkgname = meka-bin

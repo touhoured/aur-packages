@@ -1,0 +1,4 @@
+[meka-bin]
+source = "github"
+github = "k4yt3x/meka"
+use_latest_release = true
