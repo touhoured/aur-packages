@@ -1,5 +1,5 @@
 pkgname=freehand-bin
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc='Freehand AI agent CLI with model-managed context'
 arch=(x86_64)
@@ -14,7 +14,7 @@ provides=("freehand=$pkgver")
 conflicts=(freehand)
 options=(!strip !debug)
 source=("$url/releases/download/v$pkgver/freehand-desktop_${pkgver}_amd64.deb")
-sha256sums=('9727ed752e50a3c305fe29e385b4418add71dfb8069dbc7f6a8324dbe5c932f9')
+sha256sums=('bad9d6a9ab3054dea358a2a750db276f0dc1675201f134cdad5cce3a608bd682')
 
 package() {
   local cli=opt/Freehand/resources/freehand
