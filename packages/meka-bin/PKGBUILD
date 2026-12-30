@@ -1,5 +1,5 @@
 pkgname=meka-bin
-pkgver=0.98.0
+pkgver=0.100.0
 pkgrel=1
 pkgdesc='Meka AI agent harness'
 arch=(x86_64)
@@ -10,7 +10,7 @@ provides=("meka=$pkgver")
 conflicts=(meka)
 options=(!strip !debug)
 source=("meka-$pkgver.tar.gz::$url/releases/download/$pkgver/meka-linux-amd64.tar.gz")
-sha256sums=('1093b73d5a571c532dacb3de83d75f307bca33d48979035f07414c9bf99d4c1d')
+sha256sums=('49bed6078d0fe1c2fc8fedcb9195f8e48dbc07fcc275404bda50d02d70131cee')
 
 package() {
   install -Dm755 -t "$pkgdir/usr/bin" meka
