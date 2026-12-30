@@ -1,0 +1,19 @@
+pkgname=omw-bin
+pkgver=0.7.0
+pkgrel=1
+pkgdesc='Oh My Webbridge CLI'
+arch=(x86_64)
+url=https://github.com/oh-my-webbridge/oh-my-webbridge
+license=(Apache-2.0)
+provides=("omw=$pkgver")
+conflicts=(omw)
+options=(!strip !debug)
+source=("$url/releases/download/v$pkgver/omw-$pkgver-linux-amd64.tar.gz")
+sha256sums=('16121d219f472f4f02dd59e6f8703de6d3258596bc27366d7a29feb66c804e80')
+
+package() {
+  local licenses="$pkgdir/usr/share/licenses/$pkgname"
+  install -Dm755 -t "$pkgdir/usr/bin" bin/omw
+  install -Dm644 -t "$licenses" LICENSE NOTICE THIRD_PARTY.md
+  install -Dm644 -t "$licenses/licenses" licenses/*.txt
+}

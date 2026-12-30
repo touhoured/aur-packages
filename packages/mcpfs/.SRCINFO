@@ -1,0 +1,17 @@
+pkgbase = mcpfs
+	pkgdesc = Expose MCP servers as a filesystem via FUSE or virtio-fs
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/openai/mcpfs
+	arch = x86_64
+	license = Apache-2.0
+	makedepends = cargo
+	makedepends = git
+	depends = fuse3
+	depends = openssl
+	depends = glibc
+	depends = libgcc
+	source = git+https://github.com/openai/mcpfs.git#commit=48b359f59fb58b7d679594d42dadaa205fd2e62c
+	sha256sums = SKIP
+
+pkgname = mcpfs

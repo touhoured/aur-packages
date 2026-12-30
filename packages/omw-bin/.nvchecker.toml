@@ -1,0 +1,5 @@
+[omw-bin]
+source = "github"
+github = "oh-my-webbridge/oh-my-webbridge"
+use_latest_release = true
+prefix = "v"

@@ -1,0 +1,21 @@
+pkgname=mcpfs
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Expose MCP servers as a filesystem via FUSE or virtio-fs'
+arch=(x86_64)
+url=https://github.com/openai/mcpfs
+license=(Apache-2.0)
+depends=(fuse3 openssl glibc libgcc)
+makedepends=(cargo git)
+source=("git+$url.git#commit=48b359f59fb58b7d679594d42dadaa205fd2e62c")
+sha256sums=(SKIP)
+
+build() {
+  cd mcpfs
+  cargo build --workspace --locked --release
+}
+
+package() {
+  cd mcpfs
+  install -Dm755 -t "$pkgdir/usr/bin" target/release/mcpfs{,-fusefs,-virtiofs}
+}
