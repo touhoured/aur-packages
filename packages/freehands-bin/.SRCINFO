@@ -1,7 +1,7 @@
 pkgbase = freehands-bin
 	pkgdesc = Freehands coding assistant with bundled code modes
 	pkgver = 0.2.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/zachgrayio/freehands
 	arch = x86_64
 	license = MIT
@@ -9,6 +9,7 @@ pkgbase = freehands-bin
 	depends = libgcc
 	depends = libxkbcommon
 	depends = bash
+	optdepends = mise: Install optional code modes
 	provides = freehands=0.2.0
 	conflicts = freehands
 	options = !strip
