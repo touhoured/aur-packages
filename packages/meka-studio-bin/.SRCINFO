@@ -1,15 +1,15 @@
 pkgbase = meka-studio-bin
 	pkgdesc = Meka Studio server
-	pkgver = 0.54.0
+	pkgver = 0.56.0
 	pkgrel = 1
 	url = https://github.com/k4yt3x/meka-studio
 	arch = x86_64
 	license = AGPL-3.0-only
-	provides = meka-studio=0.54.0
+	provides = meka-studio=0.56.0
 	conflicts = meka-studio
 	options = !strip
 	options = !debug
-	source = meka-studio-0.54.0::https://github.com/k4yt3x/meka-studio/releases/download/0.54.0/meka-studio-x86_64-linux
-	sha256sums = 890ee0601eee2e5acdd4bb99a24058c1c16f3fadfd83c7ffacb400fc8ae1a7c4
+	source = meka-studio-0.56.0::https://github.com/k4yt3x/meka-studio/releases/download/0.56.0/meka-studio-x86_64-linux
+	sha256sums = 2d0c9367a8000bc0c3b4aebcb4db3b4be16b78ee9785016dfe23ef8a8e9c4bc6
 
 pkgname = meka-studio-bin
