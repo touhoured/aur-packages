@@ -1,15 +1,15 @@
 pkgbase = omw-bin
 	pkgdesc = Oh My Webbridge CLI
-	pkgver = 0.7.0
+	pkgver = 0.7.1
 	pkgrel = 1
 	url = https://github.com/oh-my-webbridge/oh-my-webbridge
 	arch = x86_64
 	license = Apache-2.0
-	provides = omw=0.7.0
+	provides = omw=0.7.1
 	conflicts = omw
 	options = !strip
 	options = !debug
-	source = https://github.com/oh-my-webbridge/oh-my-webbridge/releases/download/v0.7.0/omw-0.7.0-linux-amd64.tar.gz
-	sha256sums = 16121d219f472f4f02dd59e6f8703de6d3258596bc27366d7a29feb66c804e80
+	source = https://github.com/oh-my-webbridge/oh-my-webbridge/releases/download/v0.7.1/omw-0.7.1-linux-amd64.tar.gz
+	sha256sums = 1beb1032cfda93f1d396e220761e86a06009711190d4f4f8112623076c95f82d
 
 pkgname = omw-bin

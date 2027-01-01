@@ -1,5 +1,5 @@
 pkgname=omw-bin
-pkgver=0.7.0
+pkgver=0.7.1
 pkgrel=1
 pkgdesc='Oh My Webbridge CLI'
 arch=(x86_64)
@@ -9,7 +9,7 @@ provides=("omw=$pkgver")
 conflicts=(omw)
 options=(!strip !debug)
 source=("$url/releases/download/v$pkgver/omw-$pkgver-linux-amd64.tar.gz")
-sha256sums=('16121d219f472f4f02dd59e6f8703de6d3258596bc27366d7a29feb66c804e80')
+sha256sums=('1beb1032cfda93f1d396e220761e86a06009711190d4f4f8112623076c95f82d')
 
 package() {
   local licenses="$pkgdir/usr/share/licenses/$pkgname"
