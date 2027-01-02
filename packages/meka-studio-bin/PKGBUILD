@@ -1,5 +1,5 @@
 pkgname=meka-studio-bin
-pkgver=0.56.0
+pkgver=0.57.0
 pkgrel=1
 pkgdesc='Meka Studio server'
 arch=(x86_64)
@@ -9,7 +9,7 @@ provides=("meka-studio=$pkgver")
 conflicts=(meka-studio)
 options=(!strip !debug)
 source=("meka-studio-$pkgver::$url/releases/download/$pkgver/meka-studio-x86_64-linux")
-sha256sums=('2d0c9367a8000bc0c3b4aebcb4db3b4be16b78ee9785016dfe23ef8a8e9c4bc6')
+sha256sums=('ef8a6e142aa2efdc29fca3f4aed0ca7e51cd401451294c935b8b93f2a7bf3a06')
 
 package() {
   install -Dm755 "meka-studio-$pkgver" "$pkgdir/usr/bin/meka-studio"
